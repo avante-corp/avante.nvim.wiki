@@ -116,6 +116,10 @@ A custom provider should following the following spec:
   --- - on_complete: (fun(err: string|nil): any) this is invoked on either complete call or error chunk
   ---@type fun(data_stream: string, event_state: string, opts: ResponseParser): nil
   parse_response_data = function(data_stream, event_state, opts) end
+  --- The following function SHOULD only be used when providers doesn't follow SSE spec [ADVANCED]
+  --- this is mutually exclusive with parse_response_data
+  ---@type fun(data: string): nil
+  parse_stream_data = function(data) end
 }
 ```
 
@@ -155,8 +159,11 @@ vendors = {
   },
 },
 ```
+### custom parser for line call [ADVANCED ONLY]
 
-</details>
+If certain providers don't follow SSE streaming spec, you might want to implement `parse_stream_data` for your custom providers.
+
+See [parse_and_call](https://github.com/yetone/avante.nvim/blob/main/lua/avante/llm.lua) implementation for more information.
 
 ## local llms.
 
