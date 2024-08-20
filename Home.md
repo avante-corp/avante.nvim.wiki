@@ -37,13 +37,32 @@ lua_ls = {
           vim.fn.expand "$VIMRUNTIME/lua",
           vim.fn.expand "$VIMRUNTIME/lua/vim/lsp",
           vim.fn.stdpath "data" .. "/lazy/lazy.nvim/lua/lazy",
-          vim.fn.expand "$HOME/path/to/parent" -- parent/avante.nvim
-          "${3rd}/luv/library",
         },
       },
     },
   },
 },
+```
+
+You can also use the following config for `lazydev.nvim`:
+
+```lua
+      {
+        "folke/lazydev.nvim",
+        ft = "lua",
+        cmd = "LazyDev",
+        opts = {
+          dependencies = {
+            -- Manage libuv types with lazy. Plugin will never be loaded
+            { "Bilal2453/luvit-meta", lazy = true },
+          },
+          library = {
+            "~/workspace/avante.nvim/lua",
+            { path = "luvit-meta/library", words = { "vim%.uv" } },
+            { path = "lazy.nvim", words = { "Util" } },
+          },
+        },
+      },
 ```
 
 Then you can set `dev = true` in your `lazy` config for development.
