@@ -1,5 +1,15 @@
 Welcome to the avante.nvim wiki!
 
+## want to use copilot?
+
+just set `providers="copilot"` 😄:
+
+```lua
+opts = {
+  provider = "copilot",
+}
+```
+
 ## build from source
 
 ```lua
