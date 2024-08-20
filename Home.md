@@ -57,9 +57,8 @@ You can also use the following config for `lazydev.nvim`:
             { "Bilal2453/luvit-meta", lazy = true },
           },
           library = {
-            "~/workspace/avante.nvim/lua",
+            { path = "~/workspace/avante.nvim/lua", words = { "avante" } },
             { path = "luvit-meta/library", words = { "vim%.uv" } },
-            { path = "lazy.nvim", words = { "Util" } },
           },
         },
       },
