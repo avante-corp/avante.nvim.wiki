@@ -128,8 +128,8 @@ A custom provider should following the following spec:
   parse_response_data = function(data_stream, event_state, opts) end
   --- The following function SHOULD only be used when providers doesn't follow SSE spec [ADVANCED]
   --- this is mutually exclusive with parse_response_data
-  ---@type fun(data: string): nil
-  parse_stream_data = function(data) end
+  ---@type fun(data: string, handler_opts: AvanteHandlerOptions): nil
+  parse_stream_data = function(data, handler_opts) end
 }
 ```
 
