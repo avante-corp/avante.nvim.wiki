@@ -144,7 +144,6 @@ vendors = {
     api_key_name = "PPLX_API_KEY",
     --- this function below will be used to parse in cURL arguments.
     parse_curl_args = function(opts, code_opts)
-      local Llm = require "avante.llm"
       return {
         url = opts.endpoint,
         headers = {
@@ -154,7 +153,7 @@ vendors = {
         },
         body = {
           model = opts.model,
-          messages = Llm.make_openai_message(code_opts), -- you can make your own message, but this is very advanced
+          messages = require("avante.providers").openai.parse_message(code_opts), -- you can make your own message, but this is very advanced
           temperature = 0,
           max_tokens = 8192,
           stream = true, -- this will be set by default.
@@ -163,11 +162,10 @@ vendors = {
     end,
     -- The below function is used if the vendors has specific SSE spec that is not claude or openai.
     parse_response_data = function(data_stream, event_state, opts)
-      local Llm = require "avante.llm"
-      Llm.parse_openai_response(data_stream, event_state, opts)
+      require("avante.providers").openai.parse_response(data_stream, event_state, opts)
     end,
   },
-},
+}
 ```
 ### custom parser for line call [ADVANCED ONLY]
 
