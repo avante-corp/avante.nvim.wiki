@@ -20,6 +20,26 @@ opts = {
 }
 ```
 
+## secrets.
+
+A more secure way to set API key is through secret manager. You can do that by prefixing `api_key_name` like so:
+
+```lua
+{
+  "yetone/avante.nvim",
+  opts = {
+    provider = "claude",
+    claude = {
+      api_key_name = "cmd:bw get notes anthropic-api-key", -- the shell command must prefixed with `^cmd:(.*)`
+    }
+  }
+}
+```
+
+> [!note]
+>
+> This will slow down entering AvanteSidebar a bit since the IO is blocking.
+
 ## development.
 
 To set up the development environment:
