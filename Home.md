@@ -36,10 +36,6 @@ A more secure way to set API key is through secret manager. You can do that by p
 }
 ```
 
-> [!note]
->
-> This will slow down entering AvanteSidebar a bit since the IO is blocking.
-
 ## development.
 
 To set up the development environment:
