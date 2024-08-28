@@ -169,7 +169,7 @@ perplexity = {
       },
       body = {
         model = opts.model,
-        messages = require("avante.providers").copilot.parse_message(code_opts), -- you can make your own message, but this is very advanced
+        messages = require("avante.providers").azure.parse_message(code_opts), -- you can make your own message, but this is very advanced
         temperature = 0,
         max_tokens = 8192,
         stream = true, -- this will be set by default.
@@ -178,7 +178,7 @@ perplexity = {
   end,
   -- The below function is used if the vendors has specific SSE spec that is not claude or openai.
   parse_response_data = function(data_stream, event_state, opts)
-    require("avante.providers").copilot.parse_response(data_stream, event_state, opts)
+    require("avante.providers").azure.parse_response(data_stream, event_state, opts)
   end,
 },
 ---@type AvanteProvider
@@ -196,7 +196,7 @@ groq = {
       },
       body = {
         model = opts.model,
-        messages = require("avante.providers").copilot.parse_message(code_opts), -- you can make your own message, but this is very advanced
+        messages = require("avante.providers").azure.parse_message(code_opts), -- you can make your own message, but this is very advanced
         temperature = 0,
         max_tokens = 4096,
         stream = true, -- this will be set by default.
@@ -204,7 +204,7 @@ groq = {
     }
   end,
   parse_response_data = function(data_stream, event_state, opts)
-    require("avante.providers").copilot.parse_response(data_stream, event_state, opts)
+    require("avante.providers").azure.parse_response(data_stream, event_state, opts)
   end,
 },
 ---@type AvanteProvider
@@ -222,7 +222,7 @@ deepseek = {
       },
       body = {
         model = opts.model,
-        messages = require("avante.providers").copilot.parse_message(code_opts), -- you can make your own message, but this is very advanced
+        messages = require("avante.providers").azure.parse_message(code_opts), -- you can make your own message, but this is very advanced
         temperature = 0,
         max_tokens = 4096,
         stream = true, -- this will be set by default.
@@ -230,9 +230,9 @@ deepseek = {
     }
   end,
   parse_response_data = function(data_stream, event_state, opts)
-    require("avante.providers").copilot.parse_response(data_stream, event_state, opts)
+    require("avante.providers").azure.parse_response(data_stream, event_state, opts)
   end,
-},
+}
 ```
 
 </details>
