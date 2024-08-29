@@ -279,4 +279,17 @@ If you want to use local LLM that has a OpenAI-compatible server, set `["local"]
 
 You will be responsible for setting up the server yourself before using Neovim.
 
-## keymaps.
+## keymaps and API, i guess.
+
+Since #346, we will expose certain functions that are considered "public" API through [`avante.api`](https://github.com/yetone/avante.nvim/blob/main/lua/avante/api.lua). Alongside it, we will only safely add certain keymaps if users yet to set those.
+
+> [!IMPORTANT]
+>
+> This means <kbd>Leader</kbd><kbd>a</kbd><kbd>a</kbd> won't be set to `AvanteAsk` if you already set this mapping.
+
+The following `<Plug>` will also be available for compatibility sake:
+
+- `<Plug>(AvanteAsk)`
+- `<Plug>(AvanteEdit)`
+- `<Plug>(AvanteRefresh)`
+
