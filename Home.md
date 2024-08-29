@@ -285,16 +285,32 @@ The following `<Plug>` will also be available for compatibility sake:
 - `<Plug>(AvanteEdit)`
 - `<Plug>(AvanteRefresh)`
 
-Recommended settings for `lazy.nvim`:
+Example settings for `lazy.nvim`:
 
 ```lua
 {
   "yetone/avante.nvim",
   event = "VeryLazy",
   keys = {
-    { "<leader>aa", function() require("avante.api").ask() end, desc = "avante: ask", mode = { "n", "v" } },
-    { "<leader>ar", function() require("avante.api").refresh() end, desc = "avante: refresh", mode = "v" },
-    { "<leader>ae", function() require("avante.api").edit() end, desc = "avante: edit", mode = { "n", "v" } },
+    { "<leader>ua", function() require("avante.api").ask() end, desc = "avante: ask", mode = { "n", "v" } },
+    { "<leader>ur", function() require("avante.api").refresh() end, desc = "avante: refresh", mode = "v" },
+    { "<leader>ue", function() require("avante.api").edit() end, desc = "avante: edit", mode = { "n", "v" } },
   },
+}
+```
+
+> [!IMPORTANT]
+>
+> If you change any keybindings in `keys`, then update `opts.mappings` so that hint works accordingly.
+
+```lua
+{
+  opts = {
+    mappings = {
+      ask = "<leader>ua", -- ask
+      edit = "<leader>ue", -- edit
+      refresh = "<leader>ur", -- refresh
+    },
+  }
 }
 ```
