@@ -289,23 +289,44 @@ The following `<Plug>` will also be available for compatibility sake:
 - `<Plug>(AvanteEdit)`
 - `<Plug>(AvanteRefresh)`
 
-Example settings for `lazy.nvim`:
+Example settings for keys settings in `lazy.nvim`:
 
 ```lua
-{
-  "yetone/avante.nvim",
-  event = "VeryLazy",
-  keys = {
-    { "<leader>ua", function() require("avante.api").ask() end, desc = "avante: ask", mode = { "n", "v" } },
-    { "<leader>ur", function() require("avante.api").refresh() end, desc = "avante: refresh", mode = "v" },
-    { "<leader>ue", function() require("avante.api").edit() end, desc = "avante: edit", mode = { "n", "v" } },
-  },
-}
+    keys = function(_, keys)
+      ---@type avante.Config
+      local opts =
+        require("lazy.core.plugin").values(require("lazy.core.config").spec.plugins["avante.nvim"], "opts", false)
+
+      local mappings = {
+        {
+          opts.mappings.ask,
+          function() require("avante.api").ask() end,
+          desc = "avante: ask",
+          mode = { "n", "v" },
+        },
+        {
+          opts.mappings.refresh,
+          function() require("avante.api").refresh() end,
+          desc = "avante: refresh",
+          mode = "v",
+        },
+        {
+          opts.mappings.edit,
+          function() require("avante.api").edit() end,
+          desc = "avante: edit",
+          mode = { "n", "v" },
+        },
+      }
+      mappings = vim.tbl_filter(function(m) return m[1] and #m[1] > 0 end, mappings)
+      return vim.list_extend(mappings, keys)
+    end,
 ```
 
 > [!IMPORTANT]
 >
-> If you change any keybindings in `keys`, then update `opts.mappings` so that hint works accordingly.
+> If you have different keybinding, then update `opts.mappings` so that hint works accordingly.
+>
+> If you are using `lazy.nvim` then use the snippet above.
 
 ```lua
 {
