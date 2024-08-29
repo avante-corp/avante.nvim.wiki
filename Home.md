@@ -281,7 +281,9 @@ You will be responsible for setting up the server yourself before using Neovim.
 
 ## keymaps and API, i guess.
 
-Since #346, we will expose certain functions that are considered "public" API through [`avante.api`](https://github.com/yetone/avante.nvim/blob/main/lua/avante/api.lua). Alongside it, we will only safely add certain keymaps if users yet to set those.
+Since #346, we will expose certain functions that are considered "public" API through [`avante.api`](https://github.com/yetone/avante.nvim/blob/main/lua/avante/api.lua). 
+
+Additionally, we will safely add certain keymaps if users yet to set those (only applies for `lazy.nvim` users) for core functionality, including `AvanteAsk`, `AvanteEdit`, and `AvanteRefresh`
 
 > [!IMPORTANT]
 >
