@@ -10,16 +10,6 @@ opts = {
 }
 ```
 
-## build from source
-
-```lua
-{
-  "yetone/avante.nvim",
-  build = "make BUILD_FROM_SOURCE=true luajit",
-  ...
-}
-```
-
 ## secrets.
 
 A more secure way to set API key is through secret manager. You can do that by prefixing `api_key_name` like so:
