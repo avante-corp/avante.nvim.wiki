@@ -295,3 +295,16 @@ The following `<Plug>` will also be available for compatibility sake:
 - `<Plug>(AvanteEdit)`
 - `<Plug>(AvanteRefresh)`
 
+Recommended settings for `lazy.nvim`:
+
+```lua
+{
+  "yetone/avante.nvim",
+  event = "VeryLazy",
+  keys = {
+    { "<leader>aa", function() require("avante.api").ask() end, desc = "avante: ask", mode = { "n", "v" } },
+    { "<leader>ar", function() require("avante.api").refresh() end, desc = "avante: refresh", mode = "v" },
+    { "<leader>ae", function() require("avante.api").edit() end, desc = "avante: edit", mode = { "n", "v" } },
+  },
+}
+```
