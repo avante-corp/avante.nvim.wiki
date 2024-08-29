@@ -96,17 +96,6 @@ To add support for custom providers, one add `AvanteProvider` spec into `opts.ve
   vendors = {
     ["my-custom-provider"] = {...}
   },
-  windows = {
-    wrap_line = true,
-    width = 30, -- default % based on available width
-  },
-  --- @class AvanteConflictUserConfig
-  diff = {
-    debug = false,
-    autojump = true,
-    ---@type string | fun(): any
-    list_opener = "copen",
-  },
 }
 
 ```
@@ -115,7 +104,7 @@ A custom provider should following the following spec:
 
 ```lua
 ---@type AvanteProvider
-{
+["my-custom-provider"] = {
   endpoint = "https://api.openai.com/v1/chat/completions", -- The full endpoint of the provider
   model = "gpt-4o", -- The model name to use with this provider
   api_key_name = "OPENAI_API_KEY", -- The name of the environment variable that contains the API key
