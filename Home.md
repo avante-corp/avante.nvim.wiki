@@ -231,7 +231,7 @@ vendors = {
 
 </details>
 
-### custom parser for line call [ADVANCED ONLY]
+## custom parser for line call [ADVANCED ONLY]
 
 If certain providers don't follow SSE streaming spec, you might want to implement `parse_stream_data` for your custom providers.
 
@@ -317,4 +317,21 @@ Example settings for `lazy.nvim`:
     },
   }
 }
+```
+
+## clipboard.
+
+If you wish to load `img-clip.nvim` via keys, you can use the following:
+
+```lua
+    keys = {
+      {
+        "<leader>ip",
+        function()
+          return vim.bo.filetype == "AvanteInput" and require("avante.clipboard").paste_image()
+            or require("img-clip").paste_image()
+        end,
+        desc = "clip: paste image",
+      },
+    }
 ```
