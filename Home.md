@@ -16,6 +16,20 @@ A more secure way to set API key is through secret manager. You can do that by p
 }
 ```
 
+## pass in additional generation parameters.
+
+You can just add any accepted body fields to `opts` for given LLM provider:
+
+```lua
+opts = {
+  gemini = { -- see https://ai.google.dev/api/generate-content#request-body_1
+    generationConfig = {
+      stopSequences = {"test"},
+    }
+  }
+}
+```
+
 ## development.
 
 To set up the development environment:
