@@ -278,3 +278,5 @@ If you want to use local LLM that has a OpenAI-compatible server, set `["local"]
 ```
 
 You will be responsible for setting up the server yourself before using Neovim.
+
+## keymaps.
