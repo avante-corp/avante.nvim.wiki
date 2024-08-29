@@ -137,84 +137,95 @@ A custom provider should following the following spec:
 <summary>Few examples include perplexity, groq, and deepseek</summary>
 
 ```lua
----@type AvanteProvider
-perplexity = {
-  endpoint = "https://api.perplexity.ai/chat/completions",
-  model = "llama-3.1-sonar-large-128k-online",
-  api_key_name = "cmd:bw get notes perplexity-api-key",
-  parse_curl_args = function(opts, code_opts)
-    return {
-      url = opts.endpoint,
-      headers = {
-        ["Accept"] = "application/json",
-        ["Content-Type"] = "application/json",
-        ["Authorization"] = "Bearer " .. os.getenv(opts.api_key_name),
-      },
-      body = {
-        model = opts.model,
-        messages = require("avante.providers").azure.parse_message(code_opts), -- you can make your own message, but this is very advanced
-        temperature = 0,
-        max_tokens = 8192,
-        stream = true, -- this will be set by default.
-      },
-    }
-  end,
-  -- The below function is used if the vendors has specific SSE spec that is not claude or openai.
-  parse_response_data = function(data_stream, event_state, opts)
-    require("avante.providers").azure.parse_response(data_stream, event_state, opts)
-  end,
-},
----@type AvanteProvider
-groq = {
-  endpoint = "https://api.groq.com/openai/v1/chat/completions",
-  model = "llama-3.1-70b-versatile",
-  api_key_name = "GROQ_API_KEY",
-  parse_curl_args = function(opts, code_opts)
-    return {
-      url = opts.endpoint,
-      headers = {
-        ["Accept"] = "application/json",
-        ["Content-Type"] = "application/json",
-        ["Authorization"] = "Bearer " .. os.getenv(opts.api_key_name),
-      },
-      body = {
-        model = opts.model,
-        messages = require("avante.providers").azure.parse_message(code_opts), -- you can make your own message, but this is very advanced
-        temperature = 0,
-        max_tokens = 4096,
-        stream = true, -- this will be set by default.
-      },
-    }
-  end,
-  parse_response_data = function(data_stream, event_state, opts)
-    require("avante.providers").azure.parse_response(data_stream, event_state, opts)
-  end,
-},
----@type AvanteProvider
-deepseek = {
-  endpoint = "https://api.deepseek.com/chat/completions",
-  model = "deepseek-coder",
-  api_key_name = "DEEPSEEK_API_KEY",
-  parse_curl_args = function(opts, code_opts)
-    return {
-      url = opts.endpoint,
-      headers = {
-        ["Accept"] = "application/json",
-        ["Content-Type"] = "application/json",
-        ["Authorization"] = "Bearer " .. os.getenv(opts.api_key_name),
-      },
-      body = {
-        model = opts.model,
-        messages = require("avante.providers").azure.parse_message(code_opts), -- you can make your own message, but this is very advanced
-        temperature = 0,
-        max_tokens = 4096,
-        stream = true, -- this will be set by default.
-      },
-    }
-  end,
-  parse_response_data = function(data_stream, event_state, opts)
-    require("avante.providers").azure.parse_response(data_stream, event_state, opts)
-  end,
+vendors = {
+  ---@type AvanteProvider
+  perplexity = {
+    endpoint = "https://api.perplexity.ai/chat/completions",
+    model = "llama-3.1-sonar-large-128k-online",
+    api_key_name = "cmd:bw get notes perplexity-api-key",
+    parse_curl_args = function(opts, code_opts)
+      return {
+        url = opts.endpoint,
+        headers = {
+          ["Accept"] = "application/json",
+          ["Content-Type"] = "application/json",
+          ["Authorization"] = "Bearer " .. os.getenv(opts.api_key_name),
+        },
+        body = {
+          model = opts.model,
+          messages = { -- you can make your own message, but this is very advanced
+            { role = "system", content = code_opts.system_prompt },
+            { role = "user", content = require("avante.providers.openai").get_user_message(code_opts) },
+          },
+          temperature = 0,
+          max_tokens = 8192,
+          stream = true, -- this will be set by default.
+        },
+      }
+    end,
+    -- The below function is used if the vendors has specific SSE spec that is not claude or openai.
+    parse_response_data = function(data_stream, event_state, opts)
+      require("avante.providers").openai.parse_response(data_stream, event_state, opts)
+    end,
+  },
+  ---@type AvanteProvider
+  groq = {
+    endpoint = "https://api.groq.com/openai/v1/chat/completions",
+    model = "llama-3.1-70b-versatile",
+    api_key_name = "GROQ_API_KEY",
+    parse_curl_args = function(opts, code_opts)
+      return {
+        url = opts.endpoint,
+        headers = {
+          ["Accept"] = "application/json",
+          ["Content-Type"] = "application/json",
+          ["Authorization"] = "Bearer " .. os.getenv(opts.api_key_name),
+        },
+        body = {
+          model = opts.model,
+          messages = { -- you can make your own message, but this is very advanced
+            { role = "system", content = code_opts.system_prompt },
+            { role = "user", content = require("avante.providers.openai").get_user_message(code_opts) },
+          },
+          temperature = 0,
+          max_tokens = 4096,
+          stream = true, -- this will be set by default.
+        },
+      }
+    end,
+    parse_response_data = function(data_stream, event_state, opts)
+      require("avante.providers").openai.parse_response(data_stream, event_state, opts)
+    end,
+  },
+  ---@type AvanteProvider
+  deepseek = {
+    endpoint = "https://api.deepseek.com/chat/completions",
+    model = "deepseek-coder",
+    api_key_name = "DEEPSEEK_API_KEY",
+    parse_curl_args = function(opts, code_opts)
+      return {
+        url = opts.endpoint,
+        headers = {
+          ["Accept"] = "application/json",
+          ["Content-Type"] = "application/json",
+          ["Authorization"] = "Bearer " .. os.getenv(opts.api_key_name),
+        },
+        body = {
+          model = opts.model,
+          messages = { -- you can make your own message, but this is very advanced
+            { role = "system", content = code_opts.system_prompt },
+            { role = "user", content = require("avante.providers.openai").get_user_message(code_opts) },
+          },
+          temperature = 0,
+          max_tokens = 4096,
+          stream = true, -- this will be set by default.
+        },
+      }
+    end,
+    parse_response_data = function(data_stream, event_state, opts)
+      require("avante.providers").openai.parse_response(data_stream, event_state, opts)
+    end,
+  },
 }
 ```
 
