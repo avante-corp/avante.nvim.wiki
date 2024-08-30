@@ -16,6 +16,10 @@ A more secure way to set API key is through secret manager. You can do that by p
 }
 ```
 
+## error when sending request to LLM?
+
+Make sure that you have credits in your accounts 😃 
+
 ## copilot?
 
 set `provider="copilot"`.
