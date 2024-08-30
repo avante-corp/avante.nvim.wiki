@@ -360,3 +360,7 @@ If you wish to load `img-clip.nvim` via keys, you can use the following:
       },
     }
 ```
+
+## curl failed to writing to disk error
+
+See https://github.com/yetone/avante.nvim/issues/315#issuecomment-2315957174
