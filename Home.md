@@ -251,32 +251,33 @@ If you want to use local LLM that has a OpenAI-compatible server, set `["local"]
 
 ```lua
        provider = "ollama",
-        ---@type AvanteProvider
-        ollama = {
-          ["local"] = true,
-          endpoint = "127.0.0.1:11434/v1",
-          model = "codegemma",
-          parse_curl_args = function(opts, code_opts)
-            return {
-              url = opts.endpoint .. "/chat/completions",
-              headers = {
-                ["Accept"] = "application/json",
-                ["Content-Type"] = "application/json",
-              },
-              body = {
-                model = opts.model,
-                messages = require("avante.providers").copilot.parse_message(code_opts), -- you can make your own message, but this is very advanced
-                max_tokens = 2048,
-                stream = true,
-              },
-            }
-          end,
-          parse_response_data = function(data_stream, event_state, opts)
-            require("avante.providers").openai.parse_response(data_stream, event_state, opts)
-          end,
-        },
-      },
-
+       vendors = {
+         ---@type AvanteProvider
+         ollama = {
+           ["local"] = true,
+           endpoint = "127.0.0.1:11434/v1",
+           model = "codegemma",
+           parse_curl_args = function(opts, code_opts)
+             return {
+               url = opts.endpoint .. "/chat/completions",
+               headers = {
+                 ["Accept"] = "application/json",
+                 ["Content-Type"] = "application/json",
+               },
+               body = {
+                 model = opts.model,
+                 messages = require("avante.providers").copilot.parse_message(code_opts), -- you can make your own message, but this is very advanced
+                 max_tokens = 2048,
+                 stream = true,
+               },
+             }
+           end,
+           parse_response_data = function(data_stream, event_state, opts)
+             require("avante.providers").openai.parse_response(data_stream, event_state, opts)
+           end,
+         },
+       },
+     },
 ```
 
 You will be responsible for setting up the server yourself before using Neovim.
