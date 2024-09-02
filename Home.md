@@ -369,3 +369,18 @@ If you wish to load `img-clip.nvim` via keys, you can use the following:
 ## curl failed to writing to disk error
 
 See https://github.com/yetone/avante.nvim/issues/315#issuecomment-2315957174
+
+## convert generated conflict to quickfix items
+
+```lua
+_G.convert_to_qf = function()
+  require('avante.diff').conflicts_to_qf_items(function(items)
+    if #items > 0 then
+      vim.fn.setqflist(items, "r")
+      vim.cmd('copen')
+    end
+  end)
+end
+```
+
+Then you can call this function in mappings or anything you want to do with it.
