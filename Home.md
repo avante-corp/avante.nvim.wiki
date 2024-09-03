@@ -349,6 +349,10 @@ Example settings for keys settings in `lazy.nvim`:
 }
 ```
 
+## extends apis and keybindings.
+
+Read https://github.com/yetone/avante.nvim/blob/main/lua/avante/api.lua
+
 ## clipboard.
 
 If you wish to load `img-clip.nvim` via keys, you can use the following:
