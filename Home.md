@@ -11,6 +11,7 @@ A more secure way to set API key is through secret manager. You can do that by p
     provider = "claude",
     claude = {
       api_key_name = "cmd:bw get notes anthropic-api-key", -- the shell command must prefixed with `^cmd:(.*)`
+      -- api_key_name = {"bw","get","notes","anthropic-api-key"}, -- if it is a table of string, then default to command.
     }
   }
 }
