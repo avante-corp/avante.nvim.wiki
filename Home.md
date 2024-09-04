@@ -31,7 +31,7 @@ set `provider="copilot"`.
 
 ## pass in additional generation parameters.
 
-You can just add any accepted body fields to `opts` for given LLM provider:
+You can just add any accepted body fields to `curl` for given LLM provider:
 
 ```lua
 opts = {
