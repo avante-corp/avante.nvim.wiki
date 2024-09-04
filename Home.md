@@ -17,6 +17,10 @@ A more secure way to set API key is through secret manager. You can do that by p
 }
 ```
 
+## slash commands
+
+In the input box, we have support a few slash commands. Try `/help` for more information.
+
 ## error when sending request to LLM?
 
 Make sure that you have credits in your accounts 😃 
