@@ -358,6 +358,10 @@ Example settings for keys settings in `lazy.nvim`:
 
 Read https://github.com/yetone/avante.nvim/blob/main/lua/avante/api.lua
 
+## custom prompt templates
+
+All fields for all `.avanterules` is available [here](https://github.com/yetone/avante.nvim/blob/5fde5e03ea2365bfdf5e136fe32b002a2c2f872b/crates/avante-templates/src/lib.rs#L19)
+
 ## clipboard.
 
 If you wish to load `img-clip.nvim` via keys, you can use the following:
