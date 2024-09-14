@@ -401,3 +401,7 @@ Then you can call this function in mappings or anything you want to do with it.
 ## dynamic window position
 
 See https://github.com/yetone/avante.nvim/pull/527
+
+## wsl
+
+Try set `XDG_TMP_DIR=/tmp`
