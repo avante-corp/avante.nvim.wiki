@@ -404,4 +404,4 @@ See https://github.com/yetone/avante.nvim/pull/527
 
 ## wsl
 
-Try set `XDG_TMP_DIR=/tmp`
+Try set `XDG_RUNTIME_DIR="/tmp/"`
