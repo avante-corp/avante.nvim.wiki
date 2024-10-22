@@ -1,5 +1,9 @@
 Welcome to the avante.nvim wiki!
 
+## package managers.
+
+we will only fully support `lazy.nvim`. Every other package manager are best-efforts. If you want to use anything else, please submit PR on how to make those better, thanks.
+
 ## secrets.
 
 A more secure way to set API key is through secret manager. You can do that by prefixing `api_key_name` like so:
