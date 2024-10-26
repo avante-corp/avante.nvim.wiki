@@ -1,4 +1,4 @@
-## Advanced shortcuts for frequently used queries (#756)
+## Advanced shortcuts for frequently used queries [#756](https://github.com/yetone/avante.nvim/pull/756)
 
 Thanks @ghosert
 
