@@ -1,7 +1,5 @@
 ## Advanced shortcuts for frequently used queries [#756](https://github.com/yetone/avante.nvim/pull/756)
 
-Thanks @ghosert
-
 > [!NOTE]
 > It also use `which-key.nvim` for convenience, but this works the same with `vim.keymap.set`
 
