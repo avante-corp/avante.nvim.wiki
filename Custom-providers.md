@@ -201,14 +201,14 @@ If you want to use local LLM that has a OpenAI-compatible server, set `["local"]
                },
                body = {
                  model = opts.model,
-                 messages = require("avante.providers").copilot.parse_message(code_opts), -- you can make your own message, but this is very advanced
+                 messages = require("avante.providers").copilot.parse_messages(code_opts), -- you can make your own message, but this is very advanced
                  max_tokens = 2048,
                  stream = true,
                },
              }
            end,
            parse_response = function(data_stream, event_state, opts)
-             require("avante.providers").openai.parse_response(data_stream, event_state, opts)
+             require("avante.providers").copilot.parse_response(data_stream, event_state, opts)
            end,
          },
        },
