@@ -22,7 +22,6 @@ M.parse_messages = function(opts)
 end
 
 M.parse_response = function(data_stream, event_state, opts)
-  -- vim.api.nvim_notify(vim.inspect(data_stream) .. "\n\n\n\n", 1, {})
   if event_state == "done" then
     opts.on_complete()
     return
