@@ -103,69 +103,6 @@ You can also use the following config for `lazydev.nvim`:
 
 Then you can set `dev = true` in your `lazy` config for development.
 
-## custom providers.
-
-To add support for custom providers, one add `AvanteProvider` spec into `opts.vendors`:
-
-```lua
-{
-  provider = "my-custom-provider", -- You can then change this provider here
-  vendors = {
-    ["my-custom-provider"] = {...}
-  },
-}
-
-```
-
-A custom provider should following the following spec:
-
-```lua
----@type AvanteProvider
-["my-custom-provider"] = {
-  endpoint = "https://api.openai.com/v1/chat/completions", -- The full endpoint of the provider
-  model = "gpt-4o", -- The model name to use with this provider
-  api_key_name = "OPENAI_API_KEY", -- The name of the environment variable that contains the API key
-  --- This function below will be used to parse in cURL arguments.
-  --- It takes in the provider options as the first argument, followed by code_opts retrieved from given buffer.
-  --- This code_opts include:
-  --- - question: Input from the users
-  --- - code_lang: the language of given code buffer
-  --- - code_content: content of code buffer
-  --- - selected_code_content: (optional) If given code content is selected in visual mode as context.
-  ---@type fun(opts: AvanteProvider, code_opts: AvantePromptOptions): AvanteCurlOutput
-  parse_curl_args = function(opts, code_opts) end
-  --- This function will be used to parse incoming SSE stream
-  --- It takes in the data stream as the first argument, followed by SSE event state, and opts
-  --- retrieved from given buffer.
-  --- This opts include:
-  --- - on_chunk: (fun(chunk: string): any) this is invoked on parsing correct delta chunk
-  --- - on_complete: (fun(err: string|nil): any) this is invoked on either complete call or error chunk
-  ---@type fun(data_stream: string, event_state: string, opts: ResponseParser): nil
-  parse_response = function(data_stream, event_state, opts) end
-  --- The following function SHOULD only be used when providers doesn't follow SSE spec [ADVANCED]
-  --- this is mutually exclusive with parse_response_data
-  ---@type fun(data: string, handler_opts: AvanteHandlerOptions): nil
-  parse_stream_data = function(data, handler_opts) end
-}
-```
-
-### OpenAI Compatible Provider
-
-You can use the `__inherited_from` field to inherit any of our built-in [providers](https://github.com/yetone/avante.nvim/tree/main/lua/avante/providers), so you can easily add an OpenAI Compatible vendor, for example:
-
-```lua
-provider = "qianwen",
-vendors = {
-  qianwen = {
-    __inherited_from = "openai",
-    api_key_name = "DASHSCOPE_API_KEY",
-    endpoint = "https://dashscope.aliyuncs.com/compatible-mode/v1",
-    model = "qwen-coder-plus-latest",
-  },
-},
-```
-
-
 ## keymaps and API, i guess.
 
 Since [#346](https://github.com/yetone/avante.nvim/pull/346), we will expose certain functions that are considered "public" API through [`avante.api`](https://github.com/yetone/avante.nvim/blob/main/lua/avante/api.lua). 
