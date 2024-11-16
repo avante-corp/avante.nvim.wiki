@@ -149,6 +149,22 @@ A custom provider should following the following spec:
 }
 ```
 
+### OpenAI Compatible Provider
+
+You can use the `__inherited_from` field to inherit any of our built-in [providers](https://github.com/yetone/avante.nvim/tree/main/lua/avante/providers), so you can easily add an OpenAI Compatible vendor, for example:
+
+```lua
+provider = "qianwen",
+vendors = {
+  qianwen = {
+    __inherited_from = "openai",
+    api_key_name = "DASHSCOPE_API_KEY",
+    endpoint = "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    model = "qwen-coder-plus-latest",
+  },
+},
+```
+
 
 ## keymaps and API, i guess.
 
