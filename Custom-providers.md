@@ -56,7 +56,7 @@ vendors = {
     __inherited_from = "openai",
     api_key_name = "GROQ_API_KEY",
     endpoint = "https://api.groq.com/openai/v1/",
-    model = "llama-3.1-70b-versatile",                                                                                                                                                                                                                                                                                                         
+    model = "llama-3.1-70b-versatile",
   },
 },
 ```
@@ -70,7 +70,7 @@ vendors = {
     __inherited_from = "openai",
     api_key_name = "cmd:bw get notes perplexity-api-key",
     endpoint = "https://api.perplexity.ai",
-    model = "llama-3.1-sonar-large-128k-online",                                                                                                                                                                                                                                                                                                         
+    model = "llama-3.1-sonar-large-128k-online",
   },
 },
 ```
@@ -84,7 +84,7 @@ vendors = {
     __inherited_from = "openai",
     api_key_name = "DEEPSEEK_API_KEY",
     endpoint = "https://api.deepseek.com",
-    model = "deepseek-coder",                                                                                                                                                                                                                                                                                                         
+    model = "deepseek-coder",
   },
 },
 ```
