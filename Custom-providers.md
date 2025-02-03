@@ -47,6 +47,20 @@ A custom provider should following the following spec:
 
 You can use the `__inherited_from` field to inherit any of our built-in [providers](https://github.com/yetone/avante.nvim/tree/main/lua/avante/providers), so you can easily add an OpenAI Compatible vendor, for example:
 
+### openrouter
+
+```lua
+provider = "openrouter",
+vendors = {
+  openrouter = {
+    __inherited_from = 'openai',
+    endpoint = 'https://openrouter.ai/api/v1',
+    api_key_name = 'OPENROUTER_API_KEY',
+    model = 'deepseek/deepseek-r1',
+  },
+},
+```
+
 ### groq
 
 ```lua
