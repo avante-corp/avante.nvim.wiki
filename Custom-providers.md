@@ -132,6 +132,17 @@ vendors = {
 },
 ```
 
+> [!WARNING]
+> Because ollama has become the first-class provider for avante.nvim, the above configuration is no longer valid. If you have defined ollama in vendors, please delete it and enable ollama using this method:
+
+```lua
+provider = "ollama",
+ollama = {
+  endpoint = "http://127.0.0.1:11434", -- Note that there is no /v1 at the end.
+  model = "qwq:32b",
+},
+```
+
 ## Cody
 
 See https://github.com/yetone/avante.nvim/pull/810/files
