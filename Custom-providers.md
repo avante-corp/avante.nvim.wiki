@@ -1,9 +1,9 @@
-To add support for custom providers, one add `AvanteProvider` spec into `opts.vendors`:
+To add support for custom providers, one add `AvanteProvider` spec into `opts.providers`:
 
 ```lua
 {
   provider = "my-custom-provider", -- You can then change this provider here
-  vendors = {
+  providers = {
     ["my-custom-provider"] = {...}
   },
 }
@@ -51,7 +51,7 @@ You can use the `__inherited_from` field to inherit any of our built-in [provide
 
 ```lua
 provider = "openrouter",
-vendors = {
+providers = {
   openrouter = {
     __inherited_from = 'openai',
     endpoint = 'https://openrouter.ai/api/v1',
@@ -65,7 +65,7 @@ vendors = {
 
 ```lua
 provider = "groq",
-vendors = {
+providers = {
   groq = {
     __inherited_from = "openai",
     api_key_name = "GROQ_API_KEY",
@@ -79,7 +79,7 @@ vendors = {
 
 ```lua
 provider = "perplexity",
-vendors = {
+providers = {
   perplexity = {
     __inherited_from = "openai",
     api_key_name = "cmd:bw get notes perplexity-api-key",
@@ -93,7 +93,7 @@ vendors = {
 
 ```lua
 provider = "deepseek",
-vendors = {
+providers = {
   deepseek = {
     __inherited_from = "openai",
     api_key_name = "DEEPSEEK_API_KEY",
@@ -107,7 +107,7 @@ vendors = {
 
 ```lua
 provider = "qianwen",
-vendors = {
+providers = {
   qianwen = {
     __inherited_from = "openai",
     api_key_name = "DASHSCOPE_API_KEY",
@@ -121,40 +121,31 @@ vendors = {
 
 ```lua
 provider = "mistral",
-vendors = {
+providers = {
   mistral= {
     __inherited_from = "openai",
     api_key_name = "MISTRAL_API_KEY",
     endpoint = "https://api.mistral.ai/v1/",
     model = "mistral-large-latest",
-    max_tokens = 4096, -- to avoid using max_completion_tokens
+    extra_request_body = {
+      max_tokens = 4096, -- to avoid using max_completion_tokens
+    },
   },
 },
 ```
 
 ### ollama
 
-```lua
-provider = "ollama",
-vendors = {
-  ollama = {
-    __inherited_from = "openai",
-    api_key_name = "",
-    endpoint = "http://127.0.0.1:11434/v1",
-    model = "codegemma",
-    disable_tools = true, -- Open-source models often do not support tools.
-  },
-},
-```
-
 > [!WARNING]
 > Because ollama has become the first-class provider for avante.nvim, the above configuration is no longer valid. If you have defined ollama in vendors, please delete it and enable ollama using this method:
 
 ```lua
 provider = "ollama",
-ollama = {
-  endpoint = "http://127.0.0.1:11434", -- Note that there is no /v1 at the end.
-  model = "qwq:32b",
+providers = {
+  ollama = {
+    endpoint = "http://127.0.0.1:11434", -- Note that there is no /v1 at the end.
+    model = "qwq:32b",
+  },
 },
 ```
 
