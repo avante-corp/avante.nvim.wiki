@@ -1,8 +1,8 @@
 Due to the previous unscientific design of provider configuration in avante.nvim, some issues arose: such as not knowing how to list all providers and being unable to distinguish between request body and regular provider configuration. Therefore, the configuration items for providers have been restructured:
 
 1. The configurations for all built-in providers have been moved from the top level of all configurations to under the `providers` field.
-2. The configurations for all custom providers (such as `temperature`, `max_tokens`, `max_completion_tokens`, `reasoning_effort`) have been moved from `vendors` to under the `providers` field.
-3. All request body fields of a provider have been moved from the top level of their respective provider's configuration to the `extra_request_body` field within that provider's configuration.
+2. The configurations for all custom providers have been moved from `vendors` to under the `providers` field.
+3. All request body fields (such as `temperature`, `max_tokens`, `max_completion_tokens`, `reasoning_effort`, `options` for ollama provider) of a provider have been moved from the top level of their respective provider's configuration to the `extra_request_body` field within that provider's configuration.
 
 ## Migration Example:
 
