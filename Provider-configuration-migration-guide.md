@@ -82,10 +82,10 @@ You need to migrate it like this:
         api_key_name = 'GROQ_API_KEY',
         endpoint = 'https://api.groq.com/openai/v1/',
         model = 'llama-3.3-70b-versatile',
+        disable_tools = true,
         extra_request_body = {
           temperature = 1,
           max_tokens = 32768, -- remember to increase this value, otherwise it will stop generating halfway
-          disable_tools = true,
         },
       },
     },
