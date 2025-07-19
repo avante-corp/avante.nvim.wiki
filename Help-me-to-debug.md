@@ -6,3 +6,5 @@
 4. Send me the request body content from above
 5. `cat <the path of *response-body.txt>`
 6. Send me the response body content from above
+
+You need to provide the two files above: request-body.json and response-body.txt
