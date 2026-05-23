@@ -47,61 +47,6 @@ opts = {
 }
 ```
 
-## development.
-
-To set up the development environment:
-
-1. Install [StyLua](https://github.com/JohnnyMorganz/StyLua) for Lua code formatting.
-2. Install [pre-commit](https://pre-commit.com) for managing and maintaining pre-commit hooks.
-3. After cloning the repository, run the following command to set up pre-commit hooks:
-
-```sh
-pre-commit install --install-hooks
-```
-
-For setting up lua_ls you can use the following for `nvim-lspconfig`:
-
-```lua
-lua_ls = {
-  settings = {
-    Lua = {
-      runtime = {
-        version = "LuaJIT",
-        special = { reload = "require" },
-      },
-      workspace = {
-        library = {
-          vim.fn.expand "$VIMRUNTIME/lua",
-          vim.fn.expand "$VIMRUNTIME/lua/vim/lsp",
-          vim.fn.stdpath "data" .. "/lazy/lazy.nvim/lua/lazy",
-        },
-      },
-    },
-  },
-},
-```
-
-You can also use the following config for `lazydev.nvim`:
-
-```lua
-      {
-        "folke/lazydev.nvim",
-        ft = "lua",
-        cmd = "LazyDev",
-        opts = {
-          dependencies = {
-            -- Manage libuv types with lazy. Plugin will never be loaded
-            { "Bilal2453/luvit-meta", lazy = true },
-          },
-          library = {
-            { path = "~/workspace/avante.nvim/lua", words = { "avante" } },
-            { path = "luvit-meta/library", words = { "vim%.uv" } },
-          },
-        },
-      },
-```
-
-Then you can set `dev = true` in your `lazy` config for development.
 
 ## keymaps and API, i guess.
 
