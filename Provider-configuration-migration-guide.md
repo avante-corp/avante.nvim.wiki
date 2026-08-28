@@ -1,3 +1,22 @@
+# web search engine migration (starting from in 0.3)
+
+The LLM tool for search engine used to contain all implementations. Each search engine is now implemented as its own tool starting from
+https://github.com/avante-corp/avante.nvim/pull/3205.
+
+If you had previously configured an other web search engine than the default, e.g. "google" with `vim.g.avante["web_search_engine"]["provider"] = "google"` you shall now optionnally disable the default search engine and add the builtin google tool:
+
+```
+vim.g.avante = {
+  disabled_tools = { "web_search_tavily" },
+  
+  custom_tools = {
+     require'avante.llm_tools.web_search'.web_search_google,
+   }
+}
+```
+
+# Provider migration (old versions)
+
 Due to the previous unscientific design of provider configuration in avante.nvim, some issues arose: such as not knowing how to list all providers and being unable to distinguish between request body and regular provider configuration. Therefore, the configuration items for providers have been restructured:
 
 1. The configurations for all **built-in providers** have been moved from the top level of all configurations to under the `providers` field.
